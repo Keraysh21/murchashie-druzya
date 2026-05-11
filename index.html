@@ -1,0 +1,550 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Мурчащие друзья - Антикафе с котами</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Comfortaa:wght@400;700&family=Nunito+Sans:ital,wght@0,300;0,400;0,600;0,700;0,800;1,400&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --bg: #FFFDF7;
+            --card: #F5EDE3;
+            --text: #3E3A35;
+            --text-light: #6B6560;
+            --pink: #FFDFD3;
+            --yellow: #FFF1C1;
+            --mint: #D0E8DF;
+            --mint-dark: #A8C9B8;
+            --white: #FFFFFF;
+            --shadow-sm: 0 2px 12px rgba(62,58,53,0.05);
+            --shadow: 0 4px 24px rgba(62,58,53,0.07);
+            --shadow-hover: 0 12px 40px rgba(62,58,53,0.12);
+            --radius-sm: 16px;
+            --radius: 24px;
+            --radius-lg: 32px;
+            --radius-xl: 50px;
+            --transition: 0.3s cubic-bezier(0.4,0,0.2,1);
+        }
+
+        *, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+        html { scroll-behavior:smooth; scroll-padding-top:100px; }
+        body {
+            font-family:'Nunito Sans',sans-serif;
+            background:var(--bg);
+            color:var(--text);
+            line-height:1.7;
+            -webkit-font-smoothing:antialiased;
+            overflow-x:hidden;
+        }
+        .container { max-width:1280px; margin:0 auto; padding:0 24px; }
+        h1,h2,h3,.logo,.price,.cat-name { font-family:'Comfortaa',cursive; font-weight:700; }
+        h1 { font-size:clamp(34px,5vw,54px); line-height:1.2; letter-spacing:-0.02em; }
+        h2 {
+            font-size:clamp(28px,4vw,40px);
+            margin-bottom:48px;
+            text-align:center;
+            position:relative;
+        }
+        h2::after {
+            content:'';
+            display:block;
+            width:64px; height:4px;
+            background:var(--mint-dark);
+            border-radius:2px;
+            margin:16px auto 0;
+        }
+        img { max-width:100%; display:block; }
+        a { color:inherit; }
+
+        @keyframes fadeUp { from { opacity:0; transform:translateY(40px); } to { opacity:1; transform:translateY(0); } }
+        @keyframes float { 0%,100% { transform:translateY(0px); } 50% { transform:translateY(-10px); } }
+        @keyframes gradientShift { 0% { background-position:0% 50%; } 50% { background-position:100% 50%; } 100% { background-position:0% 50%; } }
+
+        section { padding:100px 0; animation:fadeUp 0.8s ease both; }
+
+        .btn {
+            display:inline-block; padding:16px 44px;
+            background:var(--mint); border:none;
+            border-radius:var(--radius-xl);
+            text-decoration:none; color:var(--text);
+            font-weight:700; font-size:16px;
+            font-family:'Nunito Sans',sans-serif;
+            cursor:pointer; transition:var(--transition);
+            box-shadow:0 4px 16px rgba(208,232,223,0.5);
+            position:relative; overflow:hidden; text-align:center;
+        }
+        .btn::after {
+            content:''; position:absolute; inset:0;
+            background:linear-gradient(135deg,transparent 40%,rgba(255,255,255,0.4) 50%,transparent 60%);
+            background-size:200% 200%;
+            animation:gradientShift 3s ease infinite;
+            pointer-events:none;
+        }
+        .btn:hover { background:var(--mint-dark); transform:translateY(-3px); box-shadow:0 8px 28px rgba(168,201,184,0.6); }
+        .btn:active { transform:translateY(-1px); }
+        .btn-outline { background:transparent; border:2px solid var(--mint); box-shadow:none; }
+        .btn-outline:hover { background:var(--mint); }
+        .btn-pink { background:var(--pink); box-shadow:0 4px 16px rgba(255,223,211,0.5); }
+        .btn-pink:hover { background:#F5D0C0; box-shadow:0 8px 28px rgba(255,223,211,0.7); }
+
+        /* Header */
+        header {
+            position:sticky; top:0;
+            background:rgba(255,253,247,0.85);
+            backdrop-filter:blur(24px);
+            -webkit-backdrop-filter:blur(24px);
+            z-index:1000;
+            border-bottom:1px solid rgba(62,58,53,0.06);
+        }
+        .navbar { display:flex; justify-content:space-between; align-items:center; height:84px; }
+        .logo {
+            font-size:24px; display:flex; align-items:center; gap:10px;
+            user-select:none; text-decoration:none;
+        }
+        .logo-icon { font-size:34px; animation:float 3s ease-in-out infinite; display:inline-block; }
+        .nav-links { display:flex; gap:36px; list-style:none; align-items:center; }
+        .nav-links a {
+            text-decoration:none; color:var(--text);
+            font-weight:600; font-size:15px;
+            position:relative; padding:6px 0; transition:var(--transition);
+        }
+        .nav-links a::after {
+            content:''; position:absolute; bottom:0; left:0;
+            width:0; height:2px; background:var(--mint-dark);
+            border-radius:2px; transition:var(--transition);
+        }
+        .nav-links a:hover { color:var(--mint-dark); }
+        .nav-links a:hover::after { width:100%; }
+        #menu-toggle { display:none; }
+        .burger {
+            display:none; flex-direction:column; gap:6px;
+            cursor:pointer; padding:8px 4px; z-index:1001;
+        }
+        .burger span { width:28px; height:3px; background:var(--text); border-radius:10px; transition:var(--transition); }
+        #menu-toggle:checked~.burger span:nth-child(1) { transform:rotate(45deg) translate(6px,6px); }
+        #menu-toggle:checked~.burger span:nth-child(2) { opacity:0; }
+        #menu-toggle:checked~.burger span:nth-child(3) { transform:rotate(-45deg) translate(6px,-6px); }
+
+        /* Hero */
+        .hero { padding:40px 0 100px; }
+        .hero-content { display:grid; grid-template-columns:1fr 1fr; gap:60px; align-items:center; }
+        .hero-text h1 { margin-bottom:20px; }
+        .hero-text p { font-size:18px; color:var(--text-light); margin-bottom:36px; }
+        .hero-buttons { display:flex; gap:16px; flex-wrap:wrap; }
+        .hero-image { display:flex; justify-content:center; align-items:center; }
+        .hero-image img {
+            width:100%; max-width:520px;
+            border-radius:var(--radius-lg);
+            box-shadow:var(--shadow-hover);
+            animation:float 6s ease-in-out infinite;
+        }
+
+        /* Features */
+        .features-section {
+            background:var(--yellow); border-radius:var(--radius-lg);
+            margin:0 24px; padding:80px 0;
+        }
+        .features-grid { display:grid; grid-template-columns:repeat(4,1fr); gap:24px; }
+        .feature-card {
+            background:var(--white); padding:36px 24px;
+            border-radius:var(--radius); text-align:center;
+            transition:var(--transition); box-shadow:var(--shadow-sm);
+        }
+        .feature-card:hover { transform:translateY(-8px); box-shadow:var(--shadow-hover); }
+        .feature-icon { font-size:48px; margin-bottom:16px; display:block; }
+        .feature-card:nth-child(1) .feature-icon { animation:float 4s ease-in-out infinite; }
+        .feature-card:nth-child(2) .feature-icon { animation:float 4s ease-in-out infinite; animation-delay:0.5s; }
+        .feature-card:nth-child(3) .feature-icon { animation:float 4s ease-in-out infinite; animation-delay:1s; }
+        .feature-card:nth-child(4) .feature-icon { animation:float 4s ease-in-out infinite; animation-delay:1.5s; }
+        .feature-card h3 { margin-bottom:10px; font-size:18px; }
+        .feature-card p { color:var(--text-light); font-size:15px; }
+
+        /* FAQ */
+        .faq-section {
+            background:var(--white); border-radius:var(--radius-lg);
+            margin:0 24px; padding:80px 0;
+        }
+        .faq-list { max-width:800px; margin:0 auto; }
+        details {
+            background:var(--bg);
+            border:1px solid rgba(62,58,53,0.06);
+            border-radius:var(--radius); margin-bottom:16px;
+            transition:var(--transition); overflow:hidden;
+        }
+        details[open] { border-color:var(--mint); box-shadow:var(--shadow); }
+        summary {
+            cursor:pointer; font-family:'Comfortaa',cursive;
+            font-size:18px; font-weight:700;
+            padding:24px 28px; list-style:none;
+            display:flex; justify-content:space-between; align-items:center;
+            user-select:none; transition:var(--transition);
+        }
+        summary::-webkit-details-marker { display:none; }
+        summary::after {
+            content:'+'; font-size:28px; font-weight:400;
+            color:var(--mint-dark); transition:var(--transition);
+            min-width:28px; text-align:center;
+        }
+        details[open] summary::after { content:'\2212'; }
+        details[open] summary { color:var(--mint-dark); }
+        summary:hover { background:var(--card); }
+        .faq-answer { padding:0 28px 24px; color:var(--text-light); line-height:1.7; }
+
+        /* Cats */
+        .cats-grid { display:grid; grid-template-columns:repeat(4,1fr); gap:28px; }
+        .cat-card {
+            background:var(--white); padding:40px 20px 32px;
+            border-radius:var(--radius-lg); text-align:center;
+            transition:var(--transition); box-shadow:var(--shadow);
+            position:relative; overflow:hidden;
+        }
+        .cat-card::before {
+            content:''; position:absolute; top:0; left:0; right:0; height:4px;
+            background:linear-gradient(90deg,var(--pink),var(--mint),var(--yellow));
+            opacity:0; transition:var(--transition);
+        }
+        .cat-card:hover { transform:translateY(-10px); box-shadow:var(--shadow-hover); }
+        .cat-card:hover::before { opacity:1; }
+        .cat-card img {
+            width:140px; height:140px; border-radius:50%;
+            object-fit:cover; margin:0 auto 20px;
+            border:4px solid var(--card); transition:var(--transition);
+        }
+        .cat-card:hover img { border-color:var(--mint); transform:scale(1.06); }
+        .cat-card .cat-name { font-size:22px; margin-bottom:6px; }
+        .cat-card .cat-desc { color:var(--text-light); font-size:14px; }
+
+        /* Pricing */
+        .pricing-grid { display:grid; grid-template-columns:repeat(2,1fr); gap:28px; max-width:880px; margin:0 auto; }
+        .price-card {
+            padding:48px 36px; border-radius:var(--radius-lg);
+            text-align:center; transition:var(--transition);
+            box-shadow:var(--shadow); position:relative;
+        }
+        .price-card:first-child { background:var(--mint); }
+        .price-card:last-child { background:var(--pink); }
+        .price-card:hover { transform:translateY(-6px); box-shadow:var(--shadow-hover); }
+        .price-badge {
+            display:inline-block; background:var(--white);
+            padding:8px 20px; border-radius:var(--radius-xl);
+            font-size:13px; font-weight:700; text-transform:uppercase;
+            letter-spacing:0.05em; margin-bottom:16px;
+        }
+        .price-card .price { font-size:56px; margin:16px 0 4px; }
+        .price-period { font-size:16px; color:var(--text-light); margin-bottom:24px; }
+        .price-card ul { list-style:none; text-align:left; margin:24px auto 36px; max-width:260px; }
+        .price-card ul li { padding:8px 0 8px 28px; position:relative; font-size:15px; }
+        .price-card ul li::before { content:'\2713'; position:absolute; left:0; font-weight:700; color:#5A9E7C; }
+
+        /* Reviews */
+        .reviews-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:28px; }
+        .review-card {
+            background:var(--white); padding:36px 28px;
+            border-radius:var(--radius); box-shadow:var(--shadow); transition:var(--transition);
+        }
+        .review-card:hover { box-shadow:var(--shadow-hover); transform:translateY(-6px); }
+        .review-top { display:flex; align-items:center; gap:16px; margin-bottom:20px; }
+        .avatar {
+            width:56px; height:56px; border-radius:50%;
+            background:linear-gradient(135deg,var(--pink),var(--mint));
+            display:flex; align-items:center; justify-content:center;
+            font-family:'Comfortaa',cursive; font-weight:700;
+            font-size:20px; color:var(--white); flex-shrink:0;
+        }
+        .stars { color:#F0C040; font-size:14px; letter-spacing:2px; margin-top:4px; }
+        .review-text { color:var(--text-light); font-style:italic; line-height:1.6; }
+
+        /* Footer */
+        footer { background:var(--card); padding:80px 0 40px; margin-top:40px; }
+        .footer-grid { display:grid; grid-template-columns:1fr 1fr 1fr; gap:48px; }
+        .footer-col h3 { margin-bottom:20px; font-size:18px; }
+        .footer-col p { color:var(--text-light); margin-bottom:8px; font-size:15px; }
+        .social-links { display:flex; gap:12px; margin-top:16px; }
+        .social-link {
+            width:44px; height:44px; border-radius:50%;
+            background:var(--white); display:flex;
+            align-items:center; justify-content:center;
+            text-decoration:none; font-size:20px;
+            transition:var(--transition); box-shadow:var(--shadow-sm);
+        }
+        .social-link:hover { background:var(--mint); transform:translateY(-4px); }
+        .map-placeholder {
+            height:180px; background:var(--white); border-radius:var(--radius-sm);
+            display:flex; align-items:center; justify-content:center;
+            color:var(--text-light); font-size:14px;
+            border:2px dashed rgba(62,58,53,0.1); text-align:center;
+        }
+        .booking-form { display:flex; flex-direction:column; gap:14px; }
+        .booking-form input {
+            padding:14px 18px; border:2px solid transparent;
+            border-radius:var(--radius-sm); font-family:'Nunito Sans',sans-serif;
+            font-size:15px; background:var(--white); transition:var(--transition); outline:none;
+        }
+        .booking-form input:focus { border-color:var(--mint); box-shadow:0 0 0 4px rgba(208,232,223,0.3); }
+        .booking-form .btn { width:100%; }
+        .footer-bottom {
+            text-align:center; margin-top:48px; padding-top:24px;
+            border-top:1px solid rgba(62,58,53,0.08);
+            color:var(--text-light); font-size:14px;
+        }
+
+        /* Адаптив */
+        @media(max-width:1024px) {
+            .features-grid,.cats-grid { grid-template-columns:repeat(2,1fr); }
+            .hero-content { gap:40px; }
+        }
+        @media(max-width:768px) {
+            section { padding:60px 0; }
+            .hero-content,.features-grid,.cats-grid,.pricing-grid,.reviews-grid,.footer-grid { grid-template-columns:1fr; }
+            .hero-content { text-align:center; }
+            .hero-image { order:-1; }
+            .hero-image img { max-width:300px; }
+            .hero-buttons { justify-content:center; }
+            .nav-links {
+                position:fixed; top:84px; left:0; width:100%;
+                background:rgba(255,253,247,0.98); backdrop-filter:blur(24px);
+                flex-direction:column; align-items:center; gap:0;
+                max-height:0; overflow:hidden;
+                transition:max-height 0.4s ease, padding 0.4s ease;
+                box-shadow:0 8px 32px rgba(0,0,0,0.08); padding:0;
+            }
+            .nav-links li { width:100%; text-align:center; }
+            .nav-links a { display:block; padding:18px 24px; border-bottom:1px solid rgba(62,58,53,0.04); font-size:16px; }
+            .nav-links a::after { display:none; }
+            #menu-toggle:checked~.nav-links { max-height:500px; padding:12px 0; }
+            .burger { display:flex; }
+            .features-section,.faq-section { margin:0 12px; padding:50px 0; border-radius:var(--radius); }
+            h1 { font-size:30px; }
+            h2 { font-size:26px; margin-bottom:36px; }
+        }
+        @media(max-width:480px) {
+            .container { padding:0 16px; }
+            .navbar { height:68px; }
+            .logo { font-size:20px; }
+            .logo-icon { font-size:28px; }
+            .hero-image img { max-width:260px; }
+            .cat-card img { width:120px; height:120px; }
+            .btn { padding:14px 28px; font-size:15px; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="container navbar">
+            <a href="#" class="logo"><span class="logo-icon">🐾</span> Мурчащие друзья</a>
+            <input type="checkbox" id="menu-toggle">
+            <label for="menu-toggle" class="burger" aria-label="Меню"><span></span><span></span><span></span></label>
+            <ul class="nav-links">
+                <li><a href="#about">О нас</a></li>
+                <li><a href="#faq">Вопросы</a></li>
+                <li><a href="#cats">Котики</a></li>
+                <li><a href="#pricing">Тарифы</a></li>
+                <li><a href="#reviews">Отзывы</a></li>
+                <li><a href="#contacts">Контакты</a></li>
+            </ul>
+        </div>
+    </header>
+
+    <main>
+        <!-- Hero -->
+        <section class="hero" id="about">
+            <div class="container hero-content">
+                <div class="hero-text">
+                    <h1>Отдохни в компании пушистых друзей</h1>
+                    <p>Оплачивай только время. Чай, кофе, печенье и мурчание — бесплатно.</p>
+                    <div class="hero-buttons">
+                        <a href="#contacts" class="btn">Забронировать</a>
+                        <a href="#cats" class="btn btn-outline">Посмотреть котиков</a>
+                    </div>
+                </div>
+                <div class="hero-image">
+                    <img src="https://cataas.com/cat?width=600&height=500" alt="Кот в антикафе" loading="eager">
+                </div>
+            </div>
+        </section>
+
+        <!-- Features -->
+        <section class="features-section">
+            <div class="container">
+                <h2>Почему у нас уютно</h2>
+                <div class="features-grid">
+                    <div class="feature-card"><span class="feature-icon">🛋️</span><h3>Атмосфера</h3><p>Мягкий свет, пледы и спокойная обстановка для релакса.</p></div>
+                    <div class="feature-card"><span class="feature-icon">☕</span><h3>Напитки</h3><p>Чай, кофе и выпечка без ограничений — всё включено.</p></div>
+                    <div class="feature-card"><span class="feature-icon">😺</span><h3>Котики</h3><p>Привитые и ухоженные друзья ждут вашего визита.</p></div>
+                    <div class="feature-card"><span class="feature-icon">🎲</span><h3>Досуг</h3><p>Настольные игры, Wi-Fi и рабочие места.</p></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- FAQ -->
+        <section class="faq-section" id="faq">
+            <div class="container">
+                <h2>Частые вопросы</h2>
+                <div class="faq-list">
+                    <details>
+                        <summary>Не укусят ли меня?</summary>
+                        <div class="faq-answer">Наши котики живут здесь с детства и привыкли к людям. Они дружелюбны и с удовольствием идут на контакт. Проводим инструктаж перед посещением.</div>
+                    </details>
+                    <details>
+                        <summary>Чисто ли в зале?</summary>
+                        <div class="faq-answer">Ежедневная влажная уборка, профессиональные очистители воздуха и гигиена питомцев. Пахнет только свежей выпечкой.</div>
+                    </details>
+                    <details>
+                        <summary>Можно ли с ребёнком?</summary>
+                        <div class="faq-answer">Да! Для детей — раскраски и игры. Дети до 10 лет должны быть под присмотром взрослых.</div>
+                    </details>
+                    <details>
+                        <summary>Что делать, если аллергия?</summary>
+                        <div class="faq-answer">При лёгкой форме — принять антигистаминное. При сильной аллергии визит лучше отложить.</div>
+                    </details>
+                </div>
+            </div>
+        </section>
+
+        <!-- Cats -->
+        <section id="cats">
+            <div class="container">
+                <h2>Наши лапки</h2>
+                <div class="cats-grid">
+                    <div class="cat-card">
+                        <img src="https://cataas.com/cat?width=300&height=300" alt="Кот Моти" loading="lazy">
+                        <div class="cat-name">Моти</div>
+                        <p class="cat-desc">Спокойный философ. Любит подоконник и птиц за окном.</p>
+                    </div>
+                    <div class="cat-card">
+                        <img src="https://cataas.com/cat?width=301&height=301" alt="Кошка Булочка" loading="lazy">
+                        <div class="cat-name">Булочка</div>
+                        <p class="cat-desc">Ласковая соня. Засыпает на коленях за две минуты.</p>
+                    </div>
+                    <div class="cat-card">
+                        <img src="https://cataas.com/cat?width=302&height=302" alt="Кот Персик" loading="lazy">
+                        <div class="cat-name">Персик</div>
+                        <p class="cat-desc">Озорной исследователь. Обожает бантик и догонялки.</p>
+                    </div>
+                    <div class="cat-card">
+                        <img src="https://cataas.com/cat?width=303&height=303" alt="Кошка Тофи" loading="lazy">
+                        <div class="cat-name">Тофи</div>
+                        <p class="cat-desc">Грациозная загадка. Самый элегантный житель кафе.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Pricing -->
+        <section id="pricing">
+            <div class="container">
+                <h2>Тарифы</h2>
+                <div class="pricing-grid">
+                    <div class="price-card">
+                        <span class="price-badge">Популярный</span>
+                        <div class="price">500₽</div>
+                        <div class="price-period">за час релакса</div>
+                        <ul>
+                            <li>Безлимитный чай и кофе</li>
+                            <li>Домашняя выпечка</li>
+                            <li>Общение с котиками</li>
+                            <li>Настольные игры</li>
+                        </ul>
+                        <a href="#contacts" class="btn">Выбрать</a>
+                    </div>
+                    <div class="price-card">
+                        <span class="price-badge">Выгодный</span>
+                        <div class="price">1500₽</div>
+                        <div class="price-period">безлимит на день</div>
+                        <ul>
+                            <li>Всё из тарифа «Час релакса»</li>
+                            <li>Полный день с 10:00 до 22:00</li>
+                            <li>Отдельное рабочее место</li>
+                            <li>Скидка 10% на мастер-классы</li>
+                        </ul>
+                        <a href="#contacts" class="btn btn-pink">Выбрать</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Reviews -->
+        <section id="reviews">
+            <div class="container">
+                <h2>Отзывы гостей</h2>
+                <div class="reviews-grid">
+                    <div class="review-card">
+                        <div class="review-top">
+                            <div class="avatar">А</div>
+                            <div><h3>Анна</h3><div class="stars">★★★★★</div></div>
+                        </div>
+                        <p class="review-text">«Очень уютное место! Прихожу работать — продуктивность выше, котики радуют. Настоящий антистресс!»</p>
+                    </div>
+                    <div class="review-card">
+                        <div class="review-top">
+                            <div class="avatar">М</div>
+                            <div><h3>Максим</h3><div class="stars">★★★★★</div></div>
+                        </div>
+                        <p class="review-text">«Отличное место для отдыха после работы. Коты — лучшие терапевты. Рекомендую!»</p>
+                    </div>
+                    <div class="review-card">
+                        <div class="review-top">
+                            <div class="avatar">С</div>
+                            <div><h3>София</h3><div class="stars">★★★★★</div></div>
+                        </div>
+                        <p class="review-text">«Были с ребёнком — полный восторг! Чисто, уютно, вкусно пахнет. Обязательно вернёмся!»</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer id="contacts">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <h3>Контакты</h3>
+                    <p>📍 Москва, ул. Котиков, 5</p>
+                    <p>📞 +7 (999) 555-44-33</p>
+                    <p>✉️ meow@murchashie.ru</p>
+                    <div class="social-links">
+                        <a href="#" class="social-link">📱</a>
+                        <a href="#" class="social-link">💬</a>
+                        <a href="#" class="social-link">📸</a>
+                    </div>
+                </div>
+                <div class="footer-col">
+                    <h3>Как найти</h3>
+                    <div class="map-placeholder">🗺️ Карта (Москва, ул. Котиков, 5)</div>
+                </div>
+                <div class="footer-col">
+                    <h3>Забронировать</h3>
+                    <form class="booking-form">
+                        <input type="text" placeholder="Ваше имя" required>
+                        <input type="date" required>
+                        <button type="submit" class="btn">Забронировать</button>
+                    </form>
+                </div>
+            </div>
+            <div class="footer-bottom">© 2026 Мурчащие друзья. Сделано с любовью к котикам.</div>
+        </div>
+    </footer>
+
+    <script>
+        document.querySelectorAll('.nav-links a').forEach(link => {
+            link.addEventListener('click', () => document.getElementById('menu-toggle').checked = false);
+        });
+        document.querySelectorAll('details').forEach(detail => {
+            detail.addEventListener('toggle', function() {
+                if (this.open) {
+                    document.querySelectorAll('details').forEach(other => {
+                        if (other !== this) other.open = false;
+                    });
+                }
+            });
+        });
+    </script>
+
+</body>
+</html>
